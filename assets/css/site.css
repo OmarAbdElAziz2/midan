@@ -209,7 +209,7 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
 @media (max-width:900px){
   .hero__poster{max-width:330px}
   .hero__chip{padding:8px 11px;font-size:.75rem}
-  .hero__chip--score{inset-inline-start:28%;top:3%}
+  .hero__chip--score{inset-inline-start:33%;top:4%}
   .hero__chip--stars{inset-inline-end:-2%;bottom:8%}
 }
 
