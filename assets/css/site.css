@@ -168,8 +168,8 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;background:
-   radial-gradient(66% 58% at 94% -8%,#1B6B99 0%,transparent 54%),
-   linear-gradient(180deg,#0B3C5D 0%,#0B3B59 58%,#0A3552 100%);
+   radial-gradient(48% 42% at 97% -8%,#1B6B99 0%,transparent 52%),
+   #0B3C5D;
   color:#fff;padding-block:clamp(34px,5vw,68px) 0;isolation:isolate}
 .hero::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:clamp(50px,7vw,90px);background:url("../img/dunes.svg") center bottom/100% 100% no-repeat;z-index:2;pointer-events:none}
 .hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(70px,9vw,120px);position:relative;z-index:3}
@@ -205,11 +205,11 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
 .hero__chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
 .hero__chip .stars{color:var(--gold);letter-spacing:1px}
 .hero__chip--score{inset-inline-start:-6%;top:8%}
-.hero__chip--stars{inset-inline-end:-4%;bottom:11%}
+.hero__chip--stars{inset-inline-end:3%;bottom:6%}
 @media (max-width:900px){
   .hero__poster{max-width:330px}
   .hero__chip{padding:8px 11px;font-size:.75rem}
-  .hero__chip--score{inset-inline-start:12%;top:2%}
+  .hero__chip--score{inset-inline-start:28%;top:3%}
   .hero__chip--stars{inset-inline-end:-2%;bottom:8%}
 }
 

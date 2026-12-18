@@ -22,7 +22,7 @@ function capable() {
   return mem >= 4 && cores >= 4;
 }
 
-function cardTexture(THREE, s, w, h) {
+function cardTexture(THREE, s, w, h, dx, fs) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const x = c.getContext('2d');
@@ -48,11 +48,13 @@ function cardTexture(THREE, s, w, h) {
   x.fillStyle = 'rgba(255,255,255,.22)'; x.font = '800 ' + Math.round(w * 0.36) + 'px Tajawal, sans-serif';
   x.textAlign = 'center'; x.textBaseline = 'middle';
   x.fillText(s.glyph, w / 2, h * 0.26);
-  // name
-  x.fillStyle = s.ink; x.font = '800 ' + Math.round(w * 0.155) + 'px Tajawal, sans-serif';
-  x.fillText(s.name, w / 2, h * 0.66);
+  // name — side cards draw toward their outer edge so the front card cannot cover it
+  const nx = w / 2 + (dx || 0) * w;
+  const nf = fs || 0.155;
+  x.fillStyle = s.ink; x.font = '800 ' + Math.round(w * nf) + 'px Tajawal, sans-serif';
+  x.fillText(s.name, nx, h * 0.66);
   x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '600 ' + Math.round(w * 0.085) + 'px "Plex Arabic", sans-serif';
-  x.fillText(s.age, w / 2, h * 0.79);
+  x.fillText(s.age, nx, h * 0.79);
   // progress
   x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(w * 0.16, h * 0.89, w * 0.68, 10);
   x.fillStyle = s.ink; x.fillRect(w * 0.16, h * 0.89, w * 0.42, 10);
@@ -91,7 +93,8 @@ async function build() {
     { x: 3.0 * SPREAD, y: -0.14, z: -1.35, ry: -0.74, s: 0.72 }
   ];
   SUBJECTS.forEach((s, i) => {
-    const tex = cardTexture(THREE, s, 512, 672);
+    const OFF = [{dx:0,fs:0.105},{dx:0,fs:0.118},{dx:0,fs:0.155},{dx:0,fs:0.118},{dx:0,fs:0.105}][i] || {dx:0,fs:0.155};
+    const tex = cardTexture(THREE, s, 512, 672, OFF.dx, OFF.fs);
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false });
     const mesh = new THREE.Mesh(geo, mat);
     const L = LAYOUT[i] || LAYOUT[2];
