@@ -22,7 +22,7 @@ function capable() {
   return mem >= 4 && cores >= 4;
 }
 
-function cardTexture(THREE, s, w, h, dx, fs) {
+function cardTexture(THREE, s, w, h, dx, fs, cap) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const x = c.getContext('2d');
@@ -50,7 +50,10 @@ function cardTexture(THREE, s, w, h, dx, fs) {
   x.fillText(s.glyph, w / 2, h * 0.26);
   // name — side cards draw toward their outer edge so the front card cannot cover it
   const nx = w / 2 + (dx || 0) * w;
-  const nf = fs || 0.155;
+  let nf = fs || 0.155;
+  const fit = (size) => { x.font = '800 ' + Math.round(w * size) + 'px Tajawal, sans-serif'; return x.measureText(s.name).width; };
+  const maxw = w * (cap || 0.50);
+  while (nf > 0.050 && fit(nf) > maxw) nf -= 0.004;
   x.fillStyle = s.ink; x.font = '800 ' + Math.round(w * nf) + 'px Tajawal, sans-serif';
   x.fillText(s.name, nx, h * 0.66);
   x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '600 ' + Math.round(w * 0.085) + 'px "Plex Arabic", sans-serif';
@@ -75,7 +78,7 @@ async function build() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  camera.position.set(0, 0, 6.3);
+  camera.position.set(0, 0, 6.95);
 
   const SPREAD = 1;
   const ring = new THREE.Group();
@@ -86,15 +89,15 @@ async function build() {
   await document.fonts.ready.catch(() => {});
   const geo = new THREE.PlaneGeometry(2.02, 2.66);
   const LAYOUT = [
-    { x: -3.0 * SPREAD, y: -0.14, z: -1.35, ry: 0.74, s: 0.72 },
-    { x: -1.62 * SPREAD, y: 0.03, z: -0.5, ry: 0.44, s: 0.76 },
+    { x: -3.05 * SPREAD, y: -0.14, z: -1.35, ry: 0.74, s: 0.72 },
+    { x: -1.20 * SPREAD, y: 0.03, z: -0.5, ry: 0.44, s: 0.76 },
     { x: 0, y: 0, z: 0.1, ry: 0, s: 0.84 },
-    { x: 1.62 * SPREAD, y: 0.03, z: -0.5, ry: -0.44, s: 0.76 },
-    { x: 3.0 * SPREAD, y: -0.14, z: -1.35, ry: -0.74, s: 0.72 }
+    { x: 1.20 * SPREAD, y: 0.03, z: -0.5, ry: -0.44, s: 0.76 },
+    { x: 3.05 * SPREAD, y: -0.14, z: -1.35, ry: -0.74, s: 0.72 }
   ];
   SUBJECTS.forEach((s, i) => {
-    const OFF = [{dx:0,fs:0.105},{dx:0,fs:0.118},{dx:0,fs:0.155},{dx:0,fs:0.118},{dx:0,fs:0.105}][i] || {dx:0,fs:0.155};
-    const tex = cardTexture(THREE, s, 512, 672, OFF.dx, OFF.fs);
+    const OFF = [{dx:0,fs:0.105,cap:0.44},{dx:-0.13,fs:0.118,cap:0.38},{dx:0,fs:0.155,cap:0.50},{dx:0.20,fs:0.118,cap:0.38},{dx:0,fs:0.105,cap:0.44}][i] || {dx:0,fs:0.155,cap:0.50};
+    const tex = cardTexture(THREE, s, 512, 672, OFF.dx, OFF.fs, OFF.cap);
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false });
     const mesh = new THREE.Mesh(geo, mat);
     const L = LAYOUT[i] || LAYOUT[2];
