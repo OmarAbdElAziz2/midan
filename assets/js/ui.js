@@ -190,22 +190,28 @@
   }
 
   function initDeck() {
-    var stage = document.querySelector('[data-deck]');
-    if (!stage || reduce) return;
-    var hero = stage.closest('.hero');
+    var poster = document.querySelector('[data-parallax]');
+    if (!poster || reduce) return;
+    if (!window.matchMedia('(pointer:fine)').matches) return;
+    var hero = poster.closest('.hero');
     if (!hero) return;
-    var raf = null, tx = 0, ty = 0;
+    var visible = true, raf = null, tx = 0, ty = 0;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(poster);
+    }
     hero.addEventListener('pointermove', function (e) {
+      if (!visible) return;
       var r = hero.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 10;
-      ty = ((e.clientY - r.top) / r.height - 0.5) * 8;
-      if (!raf) {
-        raf = requestAnimationFrame(function () {
-          stage.style.transform = 'rotateX(' + (14 - ty).toFixed(2) + 'deg) rotateY(' + (-16 + tx).toFixed(2) + 'deg)';
-          raf = null;
-        });
-      }
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 16;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 12;
+      if (!raf) raf = requestAnimationFrame(function () {
+        poster.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
+        raf = null;
+      });
     }, { passive: true });
+    hero.addEventListener('pointerleave', function () {
+      poster.style.transform = '';
+    });
   }
 
   /* ---------------- renderers ---------------- */

@@ -137,7 +137,7 @@
 
     'hero.badge.new': 'جديد',
     'hero.badge.text': 'نسخة المدارس متاحة الآن',
-    'hero.title': 'كل درسٍ <span class="u">لعبة</span>، وكل لعبةٍ درس.',
+    'hero.title': 'كل درسٍ <span class="u">لعبة،</span> وكل لعبةٍ درس.',
     'hero.lead': 'ألعاب عربية قصيرة للأطفال من 6 إلى 12 سنة، مبنية على مناهج الخليج. تشرح الفكرة في دقائق، وتقيس ما فهمه طفلك فعلًا، وترسل لك التقرير. بلا إعلانات، وبلا وقت شاشة ضائع.',
     'hero.cta1': 'جرّب لعبة الآن',
     'hero.cta2': 'استعرض المسارات',
@@ -599,4 +599,19 @@
   var T = window.MIDAN_I18N;
   Object.assign(T.en, {'subj.math':'Maths','subj.science':'Science','subj.arabic':'Arabic','subj.english':'English','subj.logic':'Logic & Coding','subj.social':'Social Studies'});
   Object.assign(T.ar, {'subj.math':'الرياضيات','subj.science':'العلوم','subj.arabic':'اللغة العربية','subj.english':'الإنجليزية','subj.logic':'المنطق والبرمجة','subj.social':'الدراسات الاجتماعية'});
+})();
+
+/* --- شرائح الصور --- */
+(function () {
+  var T = window.MIDAN_I18N;
+  Object.assign(T.en, {
+    'strip.1': 'A mother and her child in a weekly Midan session',
+    'strip.2': 'Ten minutes after school, then a report for the parent',
+    'strip.3': 'A whole class on one link, nothing to install'
+  });
+  Object.assign(T.ar, {
+    'strip.1': 'أم وطفلها في جلسة ميدان الأسبوعية',
+    'strip.2': 'عشر دقائق بعد المدرسة، ثم تقرير لولي الأمر',
+    'strip.3': 'صف كامل على رابط واحد، بلا تثبيت'
+  });
 })();

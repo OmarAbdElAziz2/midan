@@ -69,7 +69,7 @@
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <span class="hero__badge"><b data-i18n="hero.badge.new">جديد</b><span data-i18n="hero.badge.text">نسخة المدارس متاحة الآن</span></span>
-      <h1 data-i18n-html="hero.title">كل درسٍ <span class="u">لعبة</span>، وكل لعبةٍ درس.</h1>
+      <h1 data-i18n-html="hero.title">كل درسٍ <span class="u">لعبة،</span> وكل لعبةٍ درس.</h1>
       <p class="hero__lead" data-i18n="hero.lead">ألعاب عربية قصيرة للأطفال من 6 إلى 12 سنة، مبنية على مناهج الخليج. تشرح الفكرة في دقائق، وتقيس ما فهمه طفلك فعلًا، وترسل لك التقرير. بلا إعلانات، وبلا وقت شاشة ضائع.</p>
       <div class="btn-row hero__actions">
         <a class="btn btn--accent" href="play.html">
@@ -86,34 +86,43 @@
       <div class="hero__stats" data-render="stats"></div>
     </div>
     <div class="hero__visual">
-      <div class="deck">
-        <div class="deck__glow"></div>
-        <div class="deck__stage" data-deck>
-          <div class="deck__card deck__card--back" style="--card-tint:#E3F2EB;--card-ink:#2E8C6A">
-            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3h6M10 3v6.2L4.7 18.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.8-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/></svg></i>
-            <b data-i18n="nav.subjSci">العلوم</b><small>‎8–10</small>
-          </div>
-          <div class="deck__card deck__card--mid" style="--card-tint:#FBE7E2;--card-ink:#BE4A32">
-            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M8 7.5h7M8 11h5"/></svg></i>
-            <b data-i18n="nav.subjAr">العربية</b><small>‎6–8</small>
-          </div>
-          <div class="deck__card deck__card--front" style="--card-tint:#DCEBF4;--card-ink:#12547F">
-            <div class="deck__top">
-              <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 9.5h14M5 14.5h14M9.5 4l-1.6 16M16.5 4l-1.6 16"/></svg></i>
-              <span class="deck__pill" data-i18n="nav.subjMath">الرياضيات</span>
-            </div>
-            <div class="deck__q">7 + 6</div>
-            <div class="deck__opts"><span>12</span><span class="on">13</span><span>14</span></div>
-            <div class="deck__bar"><i></i></div>
-          </div>
-        </div>
-        <div class="deck__float deck__float--score">
-          <span class="dot"></span><span data-i18n="deck.score">النقاط</span><b>+13</b>
-        </div>
-        <div class="deck__float deck__float--stars">
-          <span class="stars">★ ★ ★</span><span data-i18n="deck.streak">تتابع 4</span>
-        </div>
-      </div>
+      <figure class="hero__poster" data-parallax>
+        <picture>
+          <source type="image/webp" srcset="assets/img/hero-deck-440.webp 440w, assets/img/hero-deck-880.webp 880w" sizes="(max-width:900px) 82vw, 440px">
+          <img src="assets/img/hero-deck-880.jpg" width="880" height="880" alt="ثلاث بطاقات ألعاب من ميدان: الرياضيات والعلوم واللغة العربية، وبطاقة سؤال في المقدمة" fetchpriority="high" decoding="async">
+        </picture>
+        <span class="hero__chip hero__chip--score"><span class="dot"></span><span data-i18n="deck.score">النقاط</span><b>+13</b></span>
+        <span class="hero__chip hero__chip--stars"><span class="stars">★ ★ ★</span><span data-i18n="deck.streak">تتابع 4</span></span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section--tight" aria-label="من البيت والصف">
+  <div class="wrap">
+    <div class="photo-strip">
+      <figure class="photo">
+        <picture>
+          <source type="image/webp" srcset="assets/img/parents-480.webp 480w, assets/img/parents-760.webp 760w, assets/img/parents-1100.webp 1100w" sizes="(max-width:640px) 78vw, 30vw">
+          <img src="assets/img/parents-760.jpg" width="760" height="570" loading="lazy" decoding="async" alt="أم وطفلها يجلسان معًا أمام جهاز لوحي ويبتسمان">
+        </picture>
+        <figcaption data-i18n="strip.1">أم وطفلها في جلسة ميدان الأسبوعية</figcaption>
+      </figure>
+      <figure class="photo">
+        <picture>
+          <source type="image/webp" srcset="assets/img/study-420.webp 420w, assets/img/study-760.webp 760w, assets/img/study-1200.webp 1200w" sizes="(max-width:640px) 78vw, 30vw">
+          <img src="assets/img/study-760.jpg" width="760" height="475" loading="lazy" decoding="async" alt="طفل يدرس على طاولة عليها كتب وأقلام وجهاز لوحي">
+        </picture>
+        <figcaption data-i18n="strip.2">عشر دقائق بعد المدرسة، ثم تقرير لولي الأمر</figcaption>
+      </figure>
+      <figure class="photo">
+        <picture>
+          <source type="image/webp" srcset="assets/img/classroom-420.webp 420w, assets/img/classroom-760.webp 760w, assets/img/classroom-1200.webp 1200w" sizes="(max-width:640px) 78vw, 30vw">
+          <img src="assets/img/classroom-760.jpg" width="760" height="428" loading="lazy" decoding="async" alt="أجهزة لوحية موزعة على طاولات صف دراسي">
+        </picture>
+        <figcaption data-i18n="strip.3">صف كامل على رابط واحد، بلا تثبيت</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -260,8 +269,12 @@
         <a class="btn btn--primary" href="schools.html" data-i18n="split.cta">اطّلع على نسخة المدارس</a>
       </div>
     </div>
-    <div class="split__visual" data-reveal style="--d:120ms">
-      <div class="report">
+    <div class="split__visual split__visual--photo" data-reveal style="--d:120ms">
+      <picture>
+        <source type="image/webp" srcset="assets/img/parents-480.webp 480w, assets/img/parents-760.webp 760w, assets/img/parents-1100.webp 1100w" sizes="(max-width:900px) 92vw, 46vw">
+        <img src="assets/img/parents-760.jpg" width="760" height="570" loading="lazy" decoding="async" alt="أم تنظر مع طفلها إلى شاشة لوحية أثناء جلسة تعلّم">
+      </picture>
+      <div class="report report--float">
         <div class="report__head"><b data-i18n="report.title">تقرير الأسبوع</b><span data-i18n="report.child">سارة · 7 سنوات</span></div>
         <div class="report__row"><span data-i18n="report.row1">الجمع داخل 20</span><span class="report__track"><i style="width:86%"></i></span><b>86%</b></div>
         <div class="report__row"><span data-i18n="report.row2">أنماط الأعداد</span><span class="report__track"><i style="width:72%"></i></span><b>72%</b></div>
