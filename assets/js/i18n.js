@@ -60,6 +60,7 @@
     'games.middle': 'Intermediate',
     'games.advanced': 'Advanced',
     'games.plays': 'plays',
+    'games.years': 'years',
 
     'demo.eyebrow': 'Try it',
     'demo.title': 'Ten questions in ninety seconds.',
@@ -89,15 +90,15 @@
     'split.li3': 'One account for several children, each with their own level',
     'split.li4': 'No ads, no tracking, no data sold',
     'split.cta': 'See the school edition',
-    'report.title': 'Weekly report',
+    'report.title': 'Sample weekly report',
     'report.row1': 'Addition within 20',
     'report.row2': 'Number patterns',
     'report.row3': 'Word problems',
     'report.foot1': '4 sessions',
     'report.foot2': '62 minutes',
 
-    'quotes.eyebrow': 'What people say',
-    'quotes.title': 'Used at home and in class.',
+    'quotes.eyebrow': 'What we commit to',
+    'quotes.title': 'Three things we will not trade away.',
 
     'faq.eyebrow': 'Questions',
     'faq.title': 'The things parents ask first.',
@@ -106,7 +107,7 @@
     'cta.lead': 'Tell us the grade and how many children. We will set up a demo class and walk your teachers through the report.',
     'cta.btn': 'Book a school demo',
 
-    'footer.about': 'Midan is an Arabic-first learning games platform for children in the Gulf, built by a small team in Cairo and Riyadh.',
+    'footer.about': 'Midan is an Arabic-first learning games platform for children in the Gulf, built around Gulf curricula, for the classroom and the home.',
     'footer.platform': 'Platform',
     'footer.schools': 'For schools',
     'footer.legal': 'Legal',
@@ -114,7 +115,7 @@
     'footer.terms': 'Terms',
     'footer.contact': 'Contact',
     'footer.rights': 'All rights reserved.',
-    'footer.credit': 'Design and build by',
+    'footer.credit': 'Designed and built by Omar',
     'footer.journeys': 'Learning journeys',
     'footer.games': 'All games',
     'footer.play': 'Play a demo',
@@ -181,6 +182,7 @@
     'games.middle': 'متوسط',
     'games.advanced': 'متقدم',
     'games.plays': 'مرة لُعبت',
+    'games.years': 'سنة',
 
     'demo.eyebrow': 'جرّبها',
     'demo.title': 'عشرة أسئلة في تسعين ثانية.',
@@ -210,15 +212,15 @@
     'split.li3': 'حساب واحد لعدة أطفال، لكل واحد مستواه',
     'split.li4': 'بلا إعلانات ولا تتبّع ولا بيع بيانات',
     'split.cta': 'اطّلع على نسخة المدارس',
-    'report.title': 'تقرير الأسبوع',
+    'report.title': 'نموذج تقرير الأسبوع',
     'report.row1': 'الجمع داخل 20',
     'report.row2': 'أنماط الأعداد',
     'report.row3': 'المسائل الكلامية',
     'report.foot1': '4 جلسات',
     'report.foot2': '62 دقيقة',
 
-    'quotes.eyebrow': 'قالوا عنّا',
-    'quotes.title': 'يُستخدم في البيت وفي الصف.',
+    'quotes.eyebrow': 'ما نلتزم به',
+    'quotes.title': 'ثلاثة أشياء لا نساوم عليها.',
 
     'faq.eyebrow': 'أسئلة',
     'faq.title': 'ما يسأل عنه الأهل أولًا.',
@@ -227,7 +229,7 @@
     'cta.lead': 'قل لنا الصف وعدد الأطفال، ونجهّز صفًّا تجريبيًا ونشرح للمعلمات طريقة التقرير.',
     'cta.btn': 'احجز عرضًا للمدرسة',
 
-    'footer.about': 'ميدان منصّة ألعاب تعليمية عربية للأطفال في الخليج، يبنيها فريق صغير بين القاهرة والرياض.',
+    'footer.about': 'ميدان منصّة ألعاب تعليمية عربية للأطفال في الخليج، مبنية على مناهجه وموجّهة للصف والبيت.',
     'footer.platform': 'المنصة',
     'footer.schools': 'للمدارس',
     'footer.legal': 'قانوني',
@@ -235,7 +237,7 @@
     'footer.terms': 'الشروط',
     'footer.contact': 'تواصل',
     'footer.rights': 'جميع الحقوق محفوظة.',
-    'footer.credit': 'تصميم وتطوير',
+    'footer.credit': 'تصميم وتطوير: عمر',
     'footer.journeys': 'مسارات التعلّم',
     'footer.games': 'كل الألعاب',
     'footer.play': 'جرّب لعبة',
@@ -607,18 +609,18 @@
   Object.assign(T.en, {
     'strip.1': 'Numbers challenge: 10 questions in 90 seconds',
     'strip.2': 'Memory match: pair each sum with its answer',
-    'strip.3': 'The weekly report a parent receives'
+    'strip.3': 'A sample weekly report'
   });
   Object.assign(T.ar, {
     'strip.1': 'تحدي الأرقام: 10 أسئلة في 90 ثانية',
     'strip.2': 'لعبة المطابقة: طابق العملية بنتيجتها',
-    'strip.3': 'تقرير الأسبوع كما يصل لولي الأمر'
+    'strip.3': 'نموذج لتقرير الأسبوع'
   });
 })();
 
 /* --- شاشات المنتج --- */
 (function () {
   var T = window.MIDAN_I18N;
-  Object.assign(T.en, {'strip.games':'All the games on one screen','strip.memory':'Memory match in class'});
-  Object.assign(T.ar, {'strip.games':'كل الألعاب في شاشة واحدة','strip.memory':'لعبة المطابقة داخل الصف'});
+  Object.assign(T.en, {'strip.games':'All the games on one screen','strip.memory':'Memory match, as the student sees it'});
+  Object.assign(T.ar, {'strip.games':'كل الألعاب في شاشة واحدة','strip.memory':'لعبة المطابقة كما يراها الطالب'});
 })();

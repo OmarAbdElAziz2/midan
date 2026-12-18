@@ -4,5 +4,4 @@ window.MIDAN_CONFIG = {
   apiBase: 'https://instinct-api.vercel.app',
   apiSlug: 'midan',
   email: 'hello@midan.sa',
-  portfolio: 'https://github.com/OmarAbdElAziz2'
 };

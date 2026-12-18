@@ -250,7 +250,7 @@
     return '<a class="game" href="play.html?g=' + g.slug + '" data-subject="' + g.subject + '" data-ages="' + g.ages.join(',') + '" data-reveal style="--d:' + (i * 45) + 'ms;' + tint(D.subject(g.subject).accent) + '">' +
       '<div class="game__art"><span class="game__subj">' + subjectName(g.subject) + '</span>' + I(g.icon) + '</div>' +
       '<h3>' + g[lang()].title + '</h3><p>' + g[lang()].desc + '</p>' +
-      '<div class="game__foot"><span class="rate">' + I('star') + g.rating.toFixed(1) + '</span><span>' + fmt(g.plays) + ' ' + t('games.plays') + '</span></div>' +
+      '<div class="game__foot"><span>' + t('games.' + g.difficulty) + '</span><span>' + g.ages[0] + '–' + g.ages[1] + ' ' + t('games.years') + '</span></div>' +
       '<span class="game__play"><span>' + I('play') + t('games.play') + '</span></span></a>';
   }
 
@@ -269,10 +269,7 @@
     document.querySelectorAll('[data-render="quotes"]').forEach(function (box) {
       box.innerHTML = D.testimonials.map(function (q, i) {
         var c = q[lang()];
-        var stars = '';
-        for (var s = 0; s < 5; s++) stars += I('star');
-        return '<figure class="quote" data-reveal style="--d:' + (i * 80) + 'ms"><div class="quote__stars">' + stars + '</div><blockquote><p>' + c.quote + '</p></blockquote>' +
-          '<figcaption class="quote__who"><span class="avatar">' + c.name.trim().charAt(0) + '</span><span><b>' + c.name + '</b><span>' + c.role + '</span></span></figcaption></figure>';
+        return '<figure class="quote" data-reveal style="--d:' + (i * 80) + 'ms"><blockquote><p>' + c.quote + '</p></blockquote></figure>';
       }).join('');
     });
     observeReveals();

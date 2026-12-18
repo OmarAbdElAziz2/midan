@@ -122,12 +122,12 @@
   ];
 
   var TESTIMONIALS = [
-    { ar: { quote: 'ابني كان يكره الرياضيات. صار يطلب «لعبة الأرقام» قبل النوم، وأنا أرى تقريرًا واضحًا بما تحسّن.', name: 'أم عبدالله', role: 'ولية أمر — الرياض' },
-      en: { quote: 'My son used to hate maths. Now he asks for the numbers game before bed, and I can see exactly what improved.', name: 'Umm Abdullah', role: 'Parent — Riyadh' } },
-    { ar: { quote: 'أستخدم المسارات في الحصة القصيرة. عشر دقائق تكفي لشرح فكرة، والتقرير يخبرني من لم يفهم.', name: 'أ. نورة الحربي', role: 'معلمة صف ثالث — جدة' },
-      en: { quote: 'I use the journeys in short lessons. Ten minutes is enough to teach an idea, and the report tells me who did not follow.', name: 'Noura Alharbi', role: 'Grade 3 teacher — Jeddah' } },
-    { ar: { quote: 'جرّبنا ثلاث منصّات. ميدان الوحيد الذي فتح على أجهزة المدرسة القديمة بدون أعطال.', name: 'م. سامي القحطاني', role: 'منسّق تقنية — مدارس خاصة، الدمام' },
-      en: { quote: 'We tried three platforms. Midan was the only one that ran on the school’s old devices without breaking.', name: 'Sami Alqahtani', role: 'IT coordinator — private school, Dammam' } }
+    { ar: { quote: 'لا إعلانات ولا تتبّع ولا بيع بيانات. الطفل يتعلّم، ولا شيء آخر يحدث في الخلفية.' },
+      en: { quote: 'No ads, no tracking, no data sold. A child learns, and nothing else happens in the background.' } },
+    { ar: { quote: 'كل لعبة تقيس شيئًا واحدًا بوضوح: ما فهمه الطفل، وما لم يفهمه بعد.' },
+      en: { quote: 'Every game measures one thing clearly: what the child understood, and what they did not.' } },
+    { ar: { quote: 'الجلسة القصيرة هي الأصل: من خمس إلى عشر دقائق، ثم تتوقف اللعبة.' },
+      en: { quote: 'The short session is the default: five to ten minutes, then the game stops.' } }
   ];
 
   var FAQS = [
