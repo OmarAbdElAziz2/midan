@@ -85,9 +85,9 @@ async function build() {
   const geo = new THREE.PlaneGeometry(2.02, 2.66);
   const LAYOUT = [
     { x: -3.0 * SPREAD, y: -0.14, z: -1.35, ry: 0.74, s: 0.72 },
-    { x: -1.78 * SPREAD, y: 0.03, z: -0.55, ry: 0.44, s: 0.80 },
-    { x: 0, y: 0, z: 0.2, ry: 0, s: 1 },
-    { x: 1.78 * SPREAD, y: 0.03, z: -0.55, ry: -0.44, s: 0.80 },
+    { x: -1.62 * SPREAD, y: 0.03, z: -0.5, ry: 0.44, s: 0.76 },
+    { x: 0, y: 0, z: 0.1, ry: 0, s: 0.84 },
+    { x: 1.62 * SPREAD, y: 0.03, z: -0.5, ry: -0.44, s: 0.76 },
     { x: 3.0 * SPREAD, y: -0.14, z: -1.35, ry: -0.74, s: 0.72 }
   ];
   SUBJECTS.forEach((s, i) => {
