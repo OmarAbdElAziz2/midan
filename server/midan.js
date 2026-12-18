@@ -379,6 +379,12 @@ router.patch('/enquiries/:id', needDb, adminOnly, wrap(async (req, res) => {
   res.json({ ok: true, enquiry: { id: String(doc._id), status: doc.status } });
 }));
 
+router.delete('/enquiries/:id', needDb, adminOnly, wrap(async (req, res) => {
+  const doc = await Enquiry.findByIdAndDelete(req.params.id).lean();
+  if (!doc) return res.status(404).json({ error: 'not_found' });
+  res.json({ ok: true, deleted: String(doc._id) });
+}));
+
 /* ---------------------------------------------------------------------------
  * Seed
  * ------------------------------------------------------------------------- */
