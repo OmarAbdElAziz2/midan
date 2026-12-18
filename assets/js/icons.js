@@ -1,0 +1,60 @@
+/* ميدان — أيقونات SVG مضمّنة */
+(function () {
+  'use strict';
+  var P = {
+    math: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12.5h2M12 12.5h2M16 12.5h.01M8 17h2M12 17h2M16 17h.01"/>',
+    science: '<path d="M9 3h6M10 3v6.2L4.7 18.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.8-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/>',
+    arabic: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M8 7.5h7M8 11h5"/>',
+    english: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9Z"/>',
+    logic: '<path d="M12 3.2 20.5 8v8L12 20.8 3.5 16V8L12 3.2Z"/><path d="M3.5 8 12 12.8 20.5 8M12 12.8v8"/>',
+    social: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+    numbers: '<path d="M5 9.5h14M5 14.5h14M9.5 4l-1.6 16M16.5 4l-1.6 16"/>',
+    race: '<path d="M6 21V4"/><path d="M6 5h11l-1.6 3.2L17 11.5H6"/>',
+    grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+    fraction: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none" opacity=".9"/>',
+    market: '<path d="M4 9h16l-1.7 11H5.7L4 9Z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/>',
+    water: '<path d="M12 3s6.2 6.6 6.2 10.2a6.2 6.2 0 0 1-12.4 0C5.8 9.6 12 3 12 3Z"/>',
+    planet: '<circle cx="12" cy="12" r="4.8"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-22 12 12)"/>',
+    body: '<path d="M12 20.5S4.5 16 4.5 10.8A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8c0 5.2-7.5 9.7-7.5 9.7Z"/>',
+    letters: '<path d="M4 18.5 9.2 5l5.2 13.5"/><path d="M6.1 14.2h6.2"/><path d="M17 10.5h4M19 10.5v5.2a2.2 2.2 0 0 0 2 2.2"/>',
+    treasure: '<rect x="3.2" y="9" width="17.6" height="10.5" rx="2.4"/><path d="M3.2 13.2h17.6M12 13.2v3.2"/><path d="M6.2 9V7.2A3.2 3.2 0 0 1 9.4 4h5.2a3.2 3.2 0 0 1 3.2 3.2V9"/>',
+    grammar: '<path d="M4 20.2l4.2-1L19.4 8a2.3 2.3 0 0 0-3.3-3.3L5 15.9l-1 4.3Z"/><path d="M14.6 6.2l3.2 3.2"/>',
+    gap: '<path d="M8.5 4H6.2A2.2 2.2 0 0 0 4 6.2v11.6A2.2 2.2 0 0 0 6.2 20h2.3"/><path d="M15.5 4h2.3A2.2 2.2 0 0 1 20 6.2v11.6a2.2 2.2 0 0 1-2.2 2.2h-2.3"/><path d="M12 9.5v5"/>',
+    words: '<path d="M4 5.5h16v10.8H9.4L4 20V5.5Z"/>',
+    spell: '<rect x="3.5" y="5" width="17" height="14" rx="2.4"/><path d="M7.5 10.5h4M7.5 14h7"/>',
+    chat: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h7A2.5 2.5 0 0 1 16 6.5v4a2.5 2.5 0 0 1-2.5 2.5H9l-5 3.5V6.5Z"/><path d="M18.5 9.5H19A2.5 2.5 0 0 1 21.5 12v9L18 18.5h-5"/>',
+    pattern: '<rect x="3.2" y="3.2" width="6.4" height="6.4" rx="1.8"/><rect x="14.4" y="3.2" width="6.4" height="6.4" rx="1.8"/><rect x="8.8" y="14.4" width="6.4" height="6.4" rx="1.8"/><path d="M6.4 14.4h.01M17.6 14.4h.01"/>',
+    robot: '<rect x="4" y="7.5" width="16" height="12" rx="3.4"/><path d="M12 3v4.5M9 13h.01M15 13h.01M9.5 16.8h5"/>',
+    code: '<path d="M9 6.5 3.5 12 9 17.5M15 6.5 20.5 12 15 17.5"/>',
+    memory: '<rect x="3.2" y="5" width="7.6" height="14" rx="2"/><rect x="13.2" y="5" width="7.6" height="14" rx="2" transform="rotate(7 17 12)"/>',
+    map: '<path d="M12 21s7-6.3 7-11.2A7 7 0 1 0 5 9.8C5 14.7 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.6"/>',
+    timeline: '<path d="M3 12h18"/><circle cx="7.5" cy="12" r="2.2"/><circle cx="16.5" cy="12" r="2.2"/><path d="M7.5 6.2V3.8M16.5 20.2v-2.4"/>',
+    city: '<path d="M3 21h18"/><path d="M5 21V9.4l5-3v14.6"/><path d="M14 21V12l5-3v12"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.4 8.6l-2.1 5-5 2.1 2.1-5 5-2.1Z"/>',
+    star: '<path d="M12 3.4l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.7l6.1-.7L12 3.4Z"/>',
+    play: '<path d="M8 5.2 19 12 8 18.8V5.2Z"/>',
+    check: '<path d="M20 6.5 9.4 17.2 4 11.8"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.4 2"/>',
+    users: '<circle cx="9" cy="8.4" r="3.4"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><path d="M16 5.4a3.2 3.2 0 0 1 0 6.2M17.6 14.8c2.1.6 3.4 2.4 3.4 5.2"/>',
+    chart: '<path d="M4 20V4"/><path d="M4 20h16"/><rect x="7.5" y="12" width="3.2" height="5"/><rect x="13" y="8" width="3.2" height="9"/>',
+    shield: '<path d="M12 3.2 20 6v6.2c0 4.6-3.4 7.6-8 8.8-4.6-1.2-8-4.2-8-8.8V6l8-2.8Z"/><path d="M9 12.2l2.2 2.2L15.4 10"/>',
+    sparkle: '<path d="M12 3.2l1.9 4.7 4.7 1.9-4.7 1.9L12 16.4l-1.9-4.7L5.4 9.8l4.7-1.9L12 3.2Z"/><path d="M18.4 16.2l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9.9-2.2Z"/>',
+    arrow: '<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>',
+    trophy: '<path d="M8 4h8v4.5a4 4 0 0 1-8 0V4Z"/><path d="M8 5.5H5.2v1.8A3.4 3.4 0 0 0 8 10.6M16 5.5h2.8v1.8a3.4 3.4 0 0 1-2.8 3.3"/><path d="M12 12.5V17M9 20h6"/>',
+    flame: '<path d="M12 3s5 4.2 5 8.6a5 5 0 0 1-10 0C7 9.2 9 7.4 9 7.4s.4 2 1.6 2.4C11.6 7.6 12 3 12 3Z"/>',
+    target: '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M8 7.5h7M8 11h5"/>',
+    gamepad: '<rect x="2.8" y="7.6" width="18.4" height="10.4" rx="4.6"/><path d="M7.6 11v3.2M6 12.6h3.2M15.6 11.6h.01M18 13.8h.01"/>',
+    search: '<circle cx="10.8" cy="10.8" r="6.6"/><path d="M16 16l4.4 4.4"/>',
+    mail: '<rect x="3" y="5.4" width="18" height="13.2" rx="2.4"/><path d="M3.6 6.6 12 12.6l8.4-6"/>',
+    phone: '<path d="M7.2 3.6h3l1.4 4-2 1.4a11 11 0 0 0 5.4 5.4l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 5.2 5.8a2 2 0 0 1 2-2.2Z"/>',
+    pin: '<path d="M12 21s7-6.3 7-11.2A7 7 0 1 0 5 9.8C5 14.7 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.6"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    home: '<path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z"/><path d="M9.5 20v-5.5h5V20"/>'
+  };
+  window.MIDAN_ICON = function (name, cls) {
+    var d = P[name] || P.sparkle;
+    return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
+  };
+})();

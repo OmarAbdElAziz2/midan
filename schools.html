@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>للمدارس وأولياء الأمور — ميدان</title>
+<meta name="description" content="حساب صفّي لميدان: لوحة صف، تقارير أسبوعية لكل طالب، وإسناد المسارات. ابدأ بصف تجريبي مجاني.">
+<meta name="theme-color" content="#0B3C5D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="للمدارس وأولياء الأمور — ميدان">
+<meta property="og:description" content="حساب صفّي لميدان: لوحة صف، تقارير أسبوعية لكل طالب، وإسناد المسارات. ابدأ بصف تجريبي مجاني.">
+<meta property="og:image" content="assets/img/og.png">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/tajawal-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plexar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="no-js" data-lang="ar"
+  data-title-ar="للمدارس وأولياء الأمور — ميدان"
+  data-title-en="For schools and parents — Midan"
+  data-desc-ar="حساب صفّي لميدان: لوحة صف، تقارير أسبوعية لكل طالب، وإسناد المسارات. ابدأ بصف تجريبي مجاني."
+  data-desc-en="A Midan classroom account: class dashboard, weekly reports per student, and journey assignment. Start with a free demo class.">
+
+<a class="skip" href="#main" data-i18n="nav.skip">تجاوز إلى المحتوى</a>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="index.html" aria-label="ميدان">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#12547F"/><path d="M12 29.5V17.4A5.4 5.4 0 0 1 17.4 12H28.5" fill="none" stroke="#F8F0E1" stroke-width="5.2" stroke-linecap="round"/><circle cx="28.6" cy="27.4" r="3.4" fill="#E2654A"/></svg>
+      <span class="brand__name">ميدان<span class="brand__tag" data-i18n="brand.tag">ألعاب تعليمية</span></span>
+    </a>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+      <a href="journeys.html" data-i18n="nav.journeys">المسارات</a>
+      <a href="games.html" data-i18n="nav.games">الألعاب</a>
+      <a href="schools.html" data-i18n="nav.schools">للمدارس</a>
+    </nav>
+    <div class="header__actions">
+      <button class="lang" data-lang-toggle aria-label="التبديل إلى الإنجليزية">English</button>
+      <a class="btn btn--primary btn--sm btn--cta" href="play.html">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2 19 12 8 18.8V5.2Z"/></svg>
+        <span data-i18n="nav.play">العب الآن</span>
+      </a>
+      <button class="burger" data-burger aria-expanded="false" aria-controls="mobile-menu" aria-label="القائمة"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+  <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+  <a href="journeys.html" data-i18n="nav.journeys">المسارات</a>
+  <a href="games.html" data-i18n="nav.games">الألعاب</a>
+  <a href="schools.html" data-i18n="nav.schools">للمدارس</a>
+  <a href="play.html" data-i18n="nav.play">العب الآن</a>
+  <a class="btn btn--primary" href="schools.html" data-i18n="cta.btn">احجز عرضًا للمدرسة</a>
+</div>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار التنقل"><a href="index.html" data-i18n="common.home">الرئيسية</a><span>/</span><span data-i18n="sp.crumb">للمدارس</span></nav>
+    <h1 data-i18n="sp.title">خذ ميدان إلى صفّك</h1>
+    <p data-i18n="sp.lead">حساب الصف يضيف عرض الصف والتقرير الأسبوعي وإدارة الطلاب. ابدأ بصف تجريبي ثم قرّر.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="segmented" role="tablist" aria-label="اختر الجمهور" style="margin-bottom:26px">
+      <button data-tab="school" role="tab" aria-pressed="true" data-i18n="sp.tabSchool">للمدارس</button>
+      <button data-tab="parent" role="tab" aria-pressed="false" data-i18n="sp.tabParent">لأولياء الأمور</button>
+    </div>
+
+    <div class="split" data-panel="school">
+      <div data-reveal>
+        <h2 data-i18n="sp.schoolTitle">رابط واحد، صف كامل</h2>
+        <p class="lead" data-i18n="sp.schoolLead">بلا تثبيت على أجهزة المدرسة، وبلا يوم تدريب، وبلا مفتاح ترخيص. المعلمة تفتح الرابط وتبدأ الحصة.</p>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="sp.b1">لوحة الصف: من لعب، ومن أنهى، ومن يحتاج مساعدة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="sp.b2">تقرير أسبوعي لكل طالب، قابل للتصدير للملف</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="sp.b3">إسناد مسار لمجموعة بنقرة واحدة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="sp.b4">واجهة عربية وإنجليزية، والعربية أولًا</span></li>
+        </ul>
+      </div>
+      <div class="split__visual" data-reveal style="--d:120ms">
+        <div class="report">
+          <div class="report__head"><b data-i18n="report.title">تقرير الأسبوع</b><span data-i18n="report.child">سارة · 7 سنوات</span></div>
+          <div class="report__row"><span data-i18n="report.row1">الجمع داخل 20</span><span class="report__track"><i style="width:86%"></i></span><b>86%</b></div>
+          <div class="report__row"><span data-i18n="report.row2">أنماط الأعداد</span><span class="report__track"><i style="width:72%"></i></span><b>72%</b></div>
+          <div class="report__row"><span data-i18n="report.row3">المسائل الكلامية</span><span class="report__track"><i style="width:48%"></i></span><b>48%</b></div>
+          <div class="report__foot"><span data-i18n="report.foot1">4 جلسات</span><span data-i18n="report.foot2">62 دقيقة</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="split" data-panel="parent" hidden>
+      <div data-reveal>
+        <h2 data-i18n="sp.parentTitle">حساب واحد لكل أطفالك</h2>
+        <p class="lead" data-i18n="sp.parentLead">لكل طفل مستواه وتقريره. ترى ما تُدرِّب عليه وما الخطوة التالية، في دقيقتين أسبوعيًا.</p>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="sp.p1">تقرير أسبوعي لكل طفل، مكتوب لولي الأمر</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="sp.p2">وقت الشاشة محدود بالجلسة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="sp.p3">بلا إعلانات ولا مشتريات داخل اللعبة ولا روابط خارجية</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="sp.p4">إيقاف الحساب أو حذفه وقتما تريد</span></li>
+        </ul>
+        <div class="btn-row" style="margin-top:24px">
+          <a class="btn btn--ghost" href="privacy.html" data-i18n="footer.privacy">الخصوصية</a>
+        </div>
+      </div>
+      <div class="split__visual" data-reveal style="--d:120ms">
+        <div class="report">
+          <div class="report__head"><b data-i18n="pp.board">أفضل النتائج هذا الأسبوع</b><span>18</span></div>
+          <div class="report__row"><span>تحدي الأرقام</span><span class="report__track"><i style="width:92%"></i></span><b>92%</b></div>
+          <div class="report__row"><span>حروف ومقاطع</span><span class="report__track"><i style="width:78%"></i></span><b>78%</b></div>
+          <div class="report__row"><span>طابق الذاكرة</span><span class="report__track"><i style="width:64%"></i></span><b>64%</b></div>
+          <div class="report__foot"><span data-i18n="report.foot1">4 جلسات</span><span data-i18n="report.foot2">62 دقيقة</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow" data-i18n="sp.crumb">للمدارس</span>
+      <h2 data-i18n="sp.plansTitle">كيف تبدأ المدارس</h2>
+      <p class="lead" data-i18n="sp.plansLead">كل باقة تبدأ بصف تجريبي مجاني. بلا بطاقة وبلا التزام.</p>
+    </div>
+    <div class="grid plans">
+      <div class="plan" data-reveal>
+        <h3 data-i18n="plan1.name">الصف</h3>
+        <p class="plan__for" data-i18n="plan1.for">حتى 30 طالبًا</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan1.f1">صف واحد ومعلمة واحدة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan1.f2">تقارير أسبوعية</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan1.f3">كل الألعاب الأربع والعشرين</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan1.f4">دعم بالبريد</span></li>
+        </ul>
+        <a class="btn btn--ghost" href="#contact" data-i18n="f.submit">أرسل الطلب</a>
+      </div>
+      <div class="plan plan--feature" data-badge-i18n="plan2.badge" data-badge="الأكثر اختيارًا" data-reveal style="--d:80ms">
+        <h3 data-i18n="plan2.name">المدرسة</h3>
+        <p class="plan__for" data-i18n="plan2.for">حتى 400 طالب</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan2.f1">صفوف ومعلمات بلا حد</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan2.f2">لوحة على مستوى المدرسة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan2.f3">إسناد المسارات حسب الصف</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan2.f4">جلسة تهيئة للمعلمات</span></li>
+        </ul>
+        <a class="btn btn--primary" href="#contact" data-i18n="f.submit">أرسل الطلب</a>
+      </div>
+      <div class="plan" data-reveal style="--d:160ms">
+        <h3 data-i18n="plan3.name">المجموعة</h3>
+        <p class="plan__for" data-i18n="plan3.for">مراكز التعلّم والمدرّسون الخصوصيون</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan3.f1">حتى 100 طالب</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan3.f2">تقارير مشتركة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan3.f3">ترتيب مسارات مخصّص</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg><span data-i18n="plan3.f4">دعم بأولوية</span></li>
+        </ul>
+        <a class="btn btn--ghost" href="#contact" data-i18n="f.submit">أرسل الطلب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap split" style="align-items:start">
+    <div data-reveal>
+      <span class="eyebrow" data-i18n="sp.crumb">للمدارس</span>
+      <h2 data-i18n="sp.formTitle">احجز عرضًا</h2>
+      <p class="lead" data-i18n="sp.formLead">قل لنا الصف وعدد الأطفال، ونرد خلال يوم عمل واحد.</p>
+
+      <form class="form" data-enquiry novalidate style="margin-top:24px">
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name" data-i18n="f.name">الاسم الكامل</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <span class="err" data-i18n="f.errName">اكتب اسمك من فضلك.</span>
+          </div>
+          <div class="field">
+            <label for="f-role" data-i18n="f.role">الصفة</label>
+            <select id="f-role" name="role">
+              <option value="school" data-i18n="f.roleSchool">معلمة أو منسّق</option>
+              <option value="parent" data-i18n="f.roleParent">ولي أمر</option>
+            </select>
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-email" data-i18n="f.email">البريد الإلكتروني</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" required>
+            <span class="err" data-i18n="f.errEmail">اكتب بريدًا صحيحًا.</span>
+          </div>
+          <div class="field">
+            <label for="f-phone" data-i18n="f.phone">الجوال</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" inputmode="tel" required>
+            <span class="err" data-i18n="f.errPhone">اكتب رقم جوال يمكننا الوصول إليه.</span>
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-org" data-i18n="f.org">المدرسة أو المركز</label>
+            <input id="f-org" name="org" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-city" data-i18n="f.city">المدينة</label>
+            <input id="f-city" name="city" type="text" autocomplete="address-level2">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-students" data-i18n="f.students">عدد الأطفال</label>
+          <input id="f-students" name="students" type="text" inputmode="numeric" placeholder="24">
+        </div>
+        <div class="field">
+          <label for="f-message" data-i18n="f.message">أي شيء نحتاج معرفته</label>
+          <textarea id="f-message" name="message" rows="4"></textarea>
+        </div>
+        <label class="consent" data-consent>
+          <input type="checkbox" name="consent" required>
+          <span data-i18n="f.consent">أوافق على التواصل معي بخصوص ميدان. بلا قوائم تسويقية وبلا مشاركة مع أطراف أخرى.</span>
+        </label>
+        <input class="hp" type="text" name="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form__status" data-form-status hidden></div>
+        <button class="btn btn--primary btn--block" type="submit" data-i18n="f.submit">أرسل الطلب</button>
+      </form>
+    </div>
+
+    <aside class="contact-card" data-reveal style="--d:100ms">
+      <h3 data-i18n="sp.contactTitle">تحدّث إلى شخص</h3>
+      <p data-i18n="sp.contactLead">أيام العمل، من 9 صباحًا إلى 5 عصرًا بتوقيت الرياض.</p>
+      <div class="contact-list">
+        <a href="mailto:hello@midan.sa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5.4" width="18" height="13.2" rx="2.4"/><path d="M3.6 6.6 12 12.6l8.4-6"/></svg><span dir="ltr">hello@midan.sa</span></a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.4 2"/></svg><span data-i18n="sp.hours">الأحد–الخميس، 9:00–17:00 (GMT+3)</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.3 7-11.2A7 7 0 1 0 5 9.8C5 14.7 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.6"/></svg><span>الرياض · القاهرة</span></span>
+      </div>
+      <div class="note" style="margin-top:20px" data-i18n="pv.p4">الحسابات ينشئها شخص بالغ: ولي أمر أو مدرسة. لا نطلب من الطفل بريدًا ولا جوالًا ولا صورة.</div>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn--ghost btn--sm" href="privacy.html" data-i18n="footer.privacy">الخصوصية</a>
+        <a class="btn btn--ghost btn--sm" href="index.html#faq" data-i18n="footer.faq">أسئلة شائعة</a>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#F8F0E1"/><path d="M12 29.5V17.4A5.4 5.4 0 0 1 17.4 12H28.5" fill="none" stroke="#12547F" stroke-width="5.2" stroke-linecap="round"/><circle cx="28.6" cy="27.4" r="3.4" fill="#E2654A"/></svg>
+          <span class="brand__name">ميدان<span class="brand__tag" data-i18n="brand.tag">ألعاب تعليمية</span></span>
+        </a>
+        <p class="footer__about" data-i18n="footer.about">ميدان منصّة ألعاب تعليمية عربية للأطفال في الخليج، يبنيها فريق صغير بين القاهرة والرياض.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.platform">المنصة</h4>
+        <ul>
+          <li><a href="journeys.html" data-i18n="footer.journeys">مسارات التعلّم</a></li>
+          <li><a href="games.html" data-i18n="footer.games">كل الألعاب</a></li>
+          <li><a href="play.html" data-i18n="footer.play">جرّب لعبة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.schools">للمدارس</h4>
+        <ul>
+          <li><a href="schools.html" data-i18n="footer.demo">عرض للمدارس</a></li>
+          <li><a href="index.html#faq" data-i18n="footer.faq">أسئلة شائعة</a></li>
+          <li><a href="schools.html#contact" data-i18n="footer.contact">تواصل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.legal">قانوني</h4>
+        <ul>
+          <li><a href="privacy.html" data-i18n="footer.privacy">الخصوصية</a></li>
+          <li><a href="terms.html" data-i18n="footer.terms">الشروط</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> ميدان — <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></span>
+      <span class="footer__credit"><span data-i18n="footer.credit">تصميم وتطوير</span> <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">عمر عبدالعزيز</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/games.js"></script>
+<script src="assets/js/forms.js"></script>
+</body>
+</html>
