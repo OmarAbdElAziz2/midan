@@ -52,8 +52,11 @@
       if (cwrap) cwrap.classList.toggle('is-invalid', !consent);
       if (!consent) bad = true;
       if (bad) {
+        var msg = !name ? 'f.errName'
+          : (!EMAIL.test(email) ? 'f.errEmail'
+          : (phone.replace(/\D/g, '').length < 8 ? 'f.errPhone' : 'f.errConsent'));
         status.className = 'form__status is-err';
-        status.textContent = t('f.errName');
+        status.textContent = t(msg);
         status.hidden = false;
         var first = form.querySelector('.is-invalid input, .is-invalid select, .is-invalid textarea');
         if (first) first.focus();
