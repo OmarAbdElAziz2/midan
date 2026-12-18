@@ -203,12 +203,9 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
 .hero__chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 16px 30px -18px rgba(3,22,38,.85);font-size:.8125rem;font-weight:600;color:var(--ink);white-space:nowrap}
 .hero__chip b{font-family:var(--font-display);font-size:1.05rem}
 .hero__chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
-.hero__chip .stars{color:var(--gold);letter-spacing:1px}
-.hero__chip--score{inset-inline-start:auto;left:67.5%;top:6%}
 @media (max-width:900px){
   .hero__poster{max-width:330px}
   .hero__chip{padding:8px 11px;font-size:.75rem}
-  .hero__chip--score{inset-inline-start:auto;left:66%;top:5%}
 }
 
 /* photo strip */

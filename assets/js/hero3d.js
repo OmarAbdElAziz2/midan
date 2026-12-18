@@ -89,18 +89,16 @@ async function build() {
   await document.fonts.ready.catch(() => {});
   const geo = new THREE.PlaneGeometry(2.02, 2.66);
   const LAYOUT = [
-    { x: -3.05 * SPREAD, y: -0.14, z: -1.35, ry: 0.74, s: 0.72 },
     { x: -1.20 * SPREAD, y: 0.03, z: -0.5, ry: 0.44, s: 0.76 },
     { x: 0, y: 0, z: 0.1, ry: 0, s: 0.84 },
-    { x: 1.20 * SPREAD, y: 0.03, z: -0.5, ry: -0.44, s: 0.76 },
-    { x: 3.05 * SPREAD, y: -0.14, z: -1.35, ry: -0.74, s: 0.72 }
+    { x: 1.20 * SPREAD, y: 0.03, z: -0.5, ry: -0.44, s: 0.76 }
   ];
-  SUBJECTS.forEach((s, i) => {
-    const OFF = [{dx:0,fs:0.105,cap:0.44},{dx:-0.13,fs:0.118,cap:0.38},{dx:0,fs:0.155,cap:0.50},{dx:0.20,fs:0.118,cap:0.38},{dx:0,fs:0.105,cap:0.44}][i] || {dx:0,fs:0.155,cap:0.50};
+  SUBJECTS.slice(1, 4).forEach((s, i) => {
+    const OFF = [{dx:-0.13,fs:0.118,cap:0.38},{dx:0,fs:0.155,cap:0.50},{dx:0.20,fs:0.118,cap:0.38}][i] || {dx:0,fs:0.155,cap:0.50};
     const tex = cardTexture(THREE, s, 512, 672, OFF.dx, OFF.fs, OFF.cap);
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false });
     const mesh = new THREE.Mesh(geo, mat);
-    const L = LAYOUT[i] || LAYOUT[2];
+    const L = LAYOUT[i] || LAYOUT[1];
     mesh.position.set(L.x, L.y, L.z);
     mesh.rotation.y = L.ry;
     mesh.scale.setScalar(L.s);
