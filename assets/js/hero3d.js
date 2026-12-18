@@ -4,11 +4,11 @@ const host = document.querySelector('[data-hero3d]');
 const poster = document.querySelector('[data-parallax]');
 
 const SUBJECTS = [
-  { name: 'الرياضيات', en: 'Maths', age: '6–8', tint: '#DCEBF4', ink: '#12547F', glyph: '#' },
-  { name: 'العلوم', en: 'Science', age: '8–10', tint: '#E3F2EB', ink: '#2E8C6A', glyph: '△' },
-  { name: 'العربية', en: 'Arabic', age: '6–8', tint: '#FBE7E2', ink: '#BE4A32', glyph: 'ع' },
-  { name: 'الإنجليزية', en: 'English', age: '8–10', tint: '#FBF0D9', ink: '#A97A16', glyph: 'A' },
-  { name: 'المنطق', en: 'Logic', age: '10–12', tint: '#E0F1F1', ink: '#1E7F86', glyph: '◈' }
+  { name: 'الرياضيات', en: 'Maths', age: '6–8', tint: '#12547F', tint2: '#0B3C5D', ink: '#F8F0E1', glyph: '#' },
+  { name: 'العلوم', en: 'Science', age: '8–10', tint: '#2E8C6A', tint2: '#1D6B4F', ink: '#F2FAF5', glyph: '△' },
+  { name: 'العربية', en: 'Arabic', age: '6–8', tint: '#C0503A', tint2: '#8E3520', ink: '#FFF3EE', glyph: 'ع' },
+  { name: 'الإنجليزية', en: 'English', age: '8–10', tint: '#B8892A', tint2: '#8A6416', ink: '#FFF8E8', glyph: 'A' },
+  { name: 'المنطق', en: 'Logic', age: '10–12', tint: '#1E7F86', tint2: '#125E64', ink: '#EAF7F7', glyph: '◈' }
 ];
 
 const FORCE = new URLSearchParams(location.search).has('force3d');
@@ -36,24 +36,26 @@ function cardTexture(THREE, s, w, h) {
   x.lineTo(r, h); x.quadraticCurveTo(0, h, 0, h - r);
   x.lineTo(0, r); x.quadraticCurveTo(0, 0, r, 0);
   x.closePath();
-  const g = x.createLinearGradient(0, 0, w * 0.4, h);
-  g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#F7EFE1');
+  const g = x.createLinearGradient(0, 0, w * 0.55, h);
+  g.addColorStop(0, s.tint); g.addColorStop(1, s.tint2);
   x.fillStyle = g; x.fill();
   x.clip();
-  // tint band
-  x.fillStyle = s.tint; x.fillRect(0, 0, w, h * 0.46);
+  // soft top light
+  const hi = x.createLinearGradient(0, 0, 0, h * 0.5);
+  hi.addColorStop(0, 'rgba(255,255,255,.20)'); hi.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = hi; x.fillRect(0, 0, w, h * 0.5);
   // glyph
-  x.fillStyle = s.ink; x.font = '800 ' + Math.round(w * 0.34) + 'px Tajawal, sans-serif';
+  x.fillStyle = 'rgba(255,255,255,.22)'; x.font = '800 ' + Math.round(w * 0.36) + 'px Tajawal, sans-serif';
   x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillText(s.glyph, w / 2, h * 0.24);
+  x.fillText(s.glyph, w / 2, h * 0.26);
   // name
-  x.fillStyle = '#0A2439'; x.font = '800 ' + Math.round(w * 0.13) + 'px Tajawal, sans-serif';
+  x.fillStyle = s.ink; x.font = '800 ' + Math.round(w * 0.155) + 'px Tajawal, sans-serif';
   x.fillText(s.name, w / 2, h * 0.66);
-  x.fillStyle = '#54708A'; x.font = '600 ' + Math.round(w * 0.075) + 'px "Plex Arabic", sans-serif';
-  x.fillText(s.age, w / 2, h * 0.78);
+  x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '600 ' + Math.round(w * 0.085) + 'px "Plex Arabic", sans-serif';
+  x.fillText(s.age, w / 2, h * 0.79);
   // progress
-  x.fillStyle = 'rgba(10,36,57,.10)'; x.fillRect(w * 0.16, h * 0.88, w * 0.68, 10);
-  x.fillStyle = s.ink; x.fillRect(w * 0.16, h * 0.88, w * 0.42, 10);
+  x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(w * 0.16, h * 0.89, w * 0.68, 10);
+  x.fillStyle = s.ink; x.fillRect(w * 0.16, h * 0.89, w * 0.42, 10);
   x.restore();
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -71,21 +73,21 @@ async function build() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  camera.position.set(0, 0, 8.1);
+  camera.position.set(0, 0, 6.0);
 
   const ring = new THREE.Group();
-  ring.scale.setScalar(0.9);
-  ring.position.y = 0.14;
+  ring.scale.setScalar(1.0);
+  ring.position.y = 0.1;
   scene.add(ring);
 
   await document.fonts.ready.catch(() => {});
-  const geo = new THREE.PlaneGeometry(1.72, 2.26);
+  const geo = new THREE.PlaneGeometry(2.02, 2.66);
   const LAYOUT = [
-    { x: -1.66, y: -0.16, z: -1.05, ry: 0.5, s: 0.84 },
-    { x: -0.88, y: 0.05, z: -0.45, ry: 0.26, s: 0.92 },
-    { x: 0, y: 0, z: 0.18, ry: 0, s: 1 },
-    { x: 0.88, y: 0.05, z: -0.45, ry: -0.26, s: 0.92 },
-    { x: 1.66, y: -0.16, z: -1.05, ry: -0.5, s: 0.84 }
+    { x: -2.2, y: -0.16, z: -1.05, ry: 0.48, s: 0.84 },
+    { x: -1.12, y: 0.03, z: -0.42, ry: 0.25, s: 0.92 },
+    { x: 0, y: 0, z: 0.2, ry: 0, s: 1 },
+    { x: 1.12, y: 0.03, z: -0.42, ry: -0.25, s: 0.92 },
+    { x: 2.2, y: -0.16, z: -1.05, ry: -0.48, s: 0.84 }
   ];
   SUBJECTS.forEach((s, i) => {
     const tex = cardTexture(THREE, s, 512, 672);
@@ -98,7 +100,7 @@ async function build() {
     ring.add(mesh);
   });
 
-  const state = { rot: 0.3, vel: 0, drag: false, px: 0, py: 0, tx: 0, ty: 0, visible: true, raf: 0, last: performance.now() };
+  const state = { rot: 0.16, vel: 0, drag: false, px: 0, py: 0, tx: 0, ty: 0, visible: true, raf: 0, last: performance.now(), f: 0, n: 0, dead: false };
 
   function resize() {
     const w = host.clientWidth || 400, h = host.clientHeight || 400;
@@ -130,7 +132,7 @@ async function build() {
     state.raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - state.last) / 1000);
     state.last = now;
-    if (!state.visible) return;
+    if (!state.visible || state.dead) return;
     if (!state.drag) {
       state.rot += state.vel;
       state.vel *= 0.92;
@@ -143,6 +145,26 @@ async function build() {
     camera.position.y = -state.py;
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
+
+    /* fill-rate guard: on a slow GPU cut resolution once, then fall back to the poster.
+       Fill rate, not triangle count, is what makes mid-range phones stutter. */
+    state.f += dt; state.n++;
+    if (state.n >= 60) {
+      const avg = (state.f / state.n) * 1000;
+      state.f = 0; state.n = 0;
+      if (avg > 22) {
+        if (renderer.getPixelRatio() > 1) {
+          renderer.setPixelRatio(1);
+          renderer.setSize(host.clientWidth, host.clientHeight, false);
+        } else if (avg > 26 && !FORCE) {
+          state.dead = true;
+          if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
+          host.classList.remove('is-live');
+          if (poster) poster.classList.remove('has-3d');
+          renderer.dispose();
+        }
+      }
+    }
   }
 
   host.classList.add('is-live');
@@ -152,13 +174,13 @@ async function build() {
   // pause when out of view
   new IntersectionObserver((es) => {
     state.visible = es[0].isIntersecting;
-    if (state.visible && !state.raf) { state.last = performance.now(); state.raf = requestAnimationFrame(frame); }
+    if (state.visible && !state.raf && !state.dead) { state.last = performance.now(); state.raf = requestAnimationFrame(frame); }
     if (!state.visible && state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
   }, { threshold: 0.01 }).observe(host);
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
-    else if (!document.hidden && !state.raf && state.visible) { state.last = performance.now(); state.raf = requestAnimationFrame(frame); }
+    else if (!document.hidden && !state.raf && state.visible && !state.dead) { state.last = performance.now(); state.raf = requestAnimationFrame(frame); }
   });
 }
 

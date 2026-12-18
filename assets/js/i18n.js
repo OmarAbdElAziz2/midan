@@ -605,13 +605,20 @@
 (function () {
   var T = window.MIDAN_I18N;
   Object.assign(T.en, {
-    'strip.1': 'Two boys sharing a tablet over their school notebooks',
-    'strip.2': 'Ten minutes after school, then a report for the parent',
-    'strip.3': 'A whole class on one link, nothing to install'
+    'strip.1': 'Numbers challenge: 10 questions in 90 seconds',
+    'strip.2': 'Memory match: pair each sum with its answer',
+    'strip.3': 'The weekly report a parent receives'
   });
   Object.assign(T.ar, {
-    'strip.1': 'طفلان يتشاركان جهازًا لوحيًا فوق دفاتر المدرسة',
-    'strip.2': 'عشر دقائق بعد المدرسة، ثم تقرير لولي الأمر',
-    'strip.3': 'صف كامل على رابط واحد، بلا تثبيت'
+    'strip.1': 'تحدي الأرقام: 10 أسئلة في 90 ثانية',
+    'strip.2': 'لعبة المطابقة: طابق العملية بنتيجتها',
+    'strip.3': 'تقرير الأسبوع كما يصل لولي الأمر'
   });
+})();
+
+/* --- شاشات المنتج --- */
+(function () {
+  var T = window.MIDAN_I18N;
+  Object.assign(T.en, {'strip.games':'All the games on one screen','strip.memory':'Memory match in class'});
+  Object.assign(T.ar, {'strip.games':'كل الألعاب في شاشة واحدة','strip.memory':'لعبة المطابقة داخل الصف'});
 })();

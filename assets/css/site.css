@@ -206,7 +206,7 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
 @media (max-width:900px){
   .hero__poster{max-width:330px}
   .hero__chip{padding:8px 11px;font-size:.75rem}
-  .hero__chip--score{inset-inline-start:-3%;top:5%}
+  .hero__chip--score{inset-inline-start:2%;top:-5%}
   .hero__chip--stars{inset-inline-end:-2%;bottom:8%}
 }
 
@@ -214,7 +214,7 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
 .photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
 .photo{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;background:var(--sand-100);box-shadow:var(--shadow-sm)}
 .photo picture{display:block;height:100%}
-.photo img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+.photo img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .7s var(--ease)}
 .photo:hover img{transform:scale(1.03)}
 .photo figcaption{position:absolute;inset-inline:0;bottom:0;padding:30px 16px 13px;color:#fff;font-size:.8125rem;font-weight:600;line-height:1.5;background:linear-gradient(to top,rgba(6,24,38,.86),rgba(6,24,38,.25) 60%,transparent)}
 
@@ -664,8 +664,8 @@ body[dir="ltr"] .link-arrow:hover svg{transform:scaleX(-1) translateX(4px)}
   .photo{flex:0 0 80%;scroll-snap-align:center}
 }
 .photo-strip--one{grid-template-columns:1fr;max-width:880px;margin-inline:auto}
-.photo-strip--one .photo img{aspect-ratio:21/9}
-@media (max-width:640px){.photo-strip--one .photo img{aspect-ratio:4/3}}
+
+
 
 /* mobile hero order: text, visual, then actions */
 @media (max-width:900px){
@@ -681,3 +681,8 @@ body[dir="ltr"] .link-arrow:hover svg{transform:scaleX(-1) translateX(4px)}
   .hero__chip{font-size:.8125rem}
   .lang{font-size:.9375rem}
 }
+.hero__poster{max-width:620px;width:calc(100% + 90px);margin-inline-start:-45px}
+@media (max-width:900px){.hero__poster{width:100%;margin-inline:auto}}
+@media (max-width:900px){.hero__poster{max-width:340px}}
+.split__visual--photo img{aspect-ratio:auto;object-fit:contain;background:transparent}
+
