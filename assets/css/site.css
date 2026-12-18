@@ -192,8 +192,7 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
 .hero__poster{position:relative;margin:0 auto;max-width:440px;transition:transform .5s var(--ease)}
 .hero__poster picture{display:block;transition:opacity .45s var(--ease)}
 .hero__poster.has-3d picture{opacity:0}
-.hero__media{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:1;pointer-events:none;transition:opacity .5s var(--ease);
-  -webkit-mask-image:radial-gradient(closest-side,#000 94%,transparent 100%);mask-image:radial-gradient(closest-side,#000 94%,transparent 100%)}
+.hero__media{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:1;pointer-events:none;transition:opacity .5s var(--ease);-webkit-mask-image:radial-gradient(closest-side,#000 97%,transparent 100%);mask-image:radial-gradient(closest-side,#000 97%,transparent 100%)}
 .hero__poster.is-playing .hero__media{opacity:1}
 .hero__poster.is-playing picture{opacity:0}
 .hero__poster.has-3d .hero__media{opacity:0}

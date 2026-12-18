@@ -84,11 +84,11 @@ async function build() {
   await document.fonts.ready.catch(() => {});
   const geo = new THREE.PlaneGeometry(2.02, 2.66);
   const LAYOUT = [
-    { x: -2.75 * SPREAD, y: -0.14, z: -1.3, ry: 0.72, s: 0.78 },
-    { x: -1.55 * SPREAD, y: 0.03, z: -0.5, ry: 0.42, s: 0.86 },
+    { x: -3.0 * SPREAD, y: -0.14, z: -1.35, ry: 0.74, s: 0.72 },
+    { x: -1.78 * SPREAD, y: 0.03, z: -0.55, ry: 0.44, s: 0.80 },
     { x: 0, y: 0, z: 0.2, ry: 0, s: 1 },
-    { x: 1.55 * SPREAD, y: 0.03, z: -0.5, ry: -0.42, s: 0.86 },
-    { x: 2.75 * SPREAD, y: -0.14, z: -1.3, ry: -0.72, s: 0.78 }
+    { x: 1.78 * SPREAD, y: 0.03, z: -0.55, ry: -0.44, s: 0.80 },
+    { x: 3.0 * SPREAD, y: -0.14, z: -1.35, ry: -0.74, s: 0.72 }
   ];
   SUBJECTS.forEach((s, i) => {
     const tex = cardTexture(THREE, s, 512, 672);
