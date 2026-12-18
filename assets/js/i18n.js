@@ -605,12 +605,12 @@
 (function () {
   var T = window.MIDAN_I18N;
   Object.assign(T.en, {
-    'strip.1': 'A mother and her child in a weekly Midan session',
+    'strip.1': 'Two boys sharing a tablet over their school notebooks',
     'strip.2': 'Ten minutes after school, then a report for the parent',
     'strip.3': 'A whole class on one link, nothing to install'
   });
   Object.assign(T.ar, {
-    'strip.1': 'أم وطفلها في جلسة ميدان الأسبوعية',
+    'strip.1': 'طفلان يتشاركان جهازًا لوحيًا فوق دفاتر المدرسة',
     'strip.2': 'عشر دقائق بعد المدرسة، ثم تقرير لولي الأمر',
     'strip.3': 'صف كامل على رابط واحد، بلا تثبيت'
   });

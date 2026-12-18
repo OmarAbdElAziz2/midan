@@ -87,6 +87,7 @@
     </div>
     <div class="hero__visual">
       <figure class="hero__poster" data-parallax>
+        <div class="hero__3d" data-hero3d aria-hidden="true"><canvas></canvas></div>
         <picture>
           <source type="image/webp" srcset="assets/img/hero-deck-440.webp 440w, assets/img/hero-deck-880.webp 880w" sizes="(max-width:900px) 82vw, 440px">
           <img src="assets/img/hero-deck-880.jpg" width="880" height="880" alt="ثلاث بطاقات ألعاب من ميدان: الرياضيات والعلوم واللغة العربية، وبطاقة سؤال في المقدمة" fetchpriority="high" decoding="async">
@@ -104,10 +105,10 @@
     <div class="photo-strip">
       <figure class="photo">
         <picture>
-          <source type="image/webp" srcset="assets/img/parents-480.webp 480w, assets/img/parents-760.webp 760w, assets/img/parents-1100.webp 1100w" sizes="(max-width:640px) 78vw, 30vw">
-          <img src="assets/img/parents-760.jpg" width="760" height="570" loading="lazy" decoding="async" alt="أم وطفلها يجلسان معًا أمام جهاز لوحي ويبتسمان">
+          <source type="image/webp" srcset="assets/img/learn-480.webp 480w, assets/img/learn-760.webp 760w, assets/img/learn-1200.webp 1200w" sizes="(max-width:640px) 78vw, 30vw">
+          <img src="assets/img/learn-760.jpg" width="760" height="570" loading="lazy" decoding="async" alt="طفلان يتشاركان جهازًا لوحيًا فوق دفاتر المدرسة">
         </picture>
-        <figcaption data-i18n="strip.1">أم وطفلها في جلسة ميدان الأسبوعية</figcaption>
+        <figcaption data-i18n="strip.1">طفلان يتشاركان جهازًا لوحيًا فوق دفاتر المدرسة</figcaption>
       </figure>
       <figure class="photo">
         <picture>
@@ -370,5 +371,6 @@
 <script src="assets/js/api.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/games.js"></script>
+<script type="module" src="assets/js/hero3d.js"></script>
 </body>
 </html>

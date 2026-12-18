@@ -191,9 +191,13 @@ body.nav-open .mobile-menu{opacity:1;transform:none;pointer-events:auto}
 /* hero poster (static image, no 3D transforms) */
 .hero__visual{position:relative}
 .hero__poster{position:relative;margin:0 auto;max-width:440px;transition:transform .5s var(--ease)}
-.hero__poster picture{display:block}
+.hero__poster picture{display:block;transition:opacity .45s var(--ease)}
+.hero__poster.has-3d picture{opacity:0}
+.hero__3d{position:absolute;inset:0;opacity:0;transition:opacity .55s var(--ease);z-index:2;touch-action:pan-y}
+.hero__3d.is-live{opacity:1}
+.hero__3d canvas{width:100%!important;height:100%!important;display:block}
 .hero__poster img{width:100%;height:auto;filter:drop-shadow(0 30px 44px rgba(3,22,38,.42))}
-.hero__chip{position:absolute;display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 16px 30px -18px rgba(3,22,38,.85);font-size:.8125rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.hero__chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 16px 30px -18px rgba(3,22,38,.85);font-size:.8125rem;font-weight:600;color:var(--ink);white-space:nowrap}
 .hero__chip b{font-family:var(--font-display);font-size:1.05rem}
 .hero__chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
 .hero__chip .stars{color:var(--gold);letter-spacing:1px}

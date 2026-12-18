@@ -1,43 +1,97 @@
 {
-  "generated": "2026-12-18",
-  "note": "All photographs are Pexels photos, downloaded as files (not hotlinked) and re-encoded to webp with a jpg fallback at 3 widths. The Pexels licence allows free commercial use and modification without attribution; credits are listed here anyway.",
-  "images": [
-    {
-      "files": ["parents-480.webp", "parents-760.webp", "parents-1100.webp", "parents-480.jpg", "parents-760.jpg", "parents-1100.jpg"],
-      "used_on": ["index.html (photo strip, parents section)", "journeys.html (band)"],
-      "source_page": "https://www.pexels.com/photo/crop-ethnic-mother-browsing-tablet-with-glad-child-4473451/",
-      "photo_id": 4473451,
-      "photographer": "Pexels contributor (see source page)",
-      "licence": "Pexels License — free for commercial use, no attribution required",
-      "alt_ar": "أم وطفلها يجلسان معًا أمام جهاز لوحي ويبتسمان",
-      "alt_en": "A mother and her young son smiling at a tablet together"
-    },
-    {
-      "files": ["study-420.webp", "study-760.webp", "study-1200.webp", "study-420.jpg", "study-760.jpg", "study-1200.jpg"],
-      "used_on": ["index.html (photo strip)", "schools.html (band)"],
-      "source_page": "https://www.pexels.com/photo/a-kid-looking-at-a-tablet-while-studying-5303512/",
-      "photo_id": 5303512,
-      "photographer": "Pexels contributor (see source page)",
-      "licence": "Pexels License — free for commercial use, no attribution required",
-      "alt_ar": "طفل يدرس على طاولة عليها كتب وأقلام وجهاز لوحي",
-      "alt_en": "A child studying at a desk with books, pencils and a tablet"
-    },
-    {
-      "files": ["classroom-420.webp", "classroom-760.webp", "classroom-1200.webp", "classroom-420.jpg", "classroom-760.jpg", "classroom-1200.jpg"],
-      "used_on": ["index.html (photo strip)"],
-      "source_page": "https://www.pexels.com/photo/digital-tablets-lying-on-classroom-desks-14711537/",
-      "photo_id": 14711537,
-      "photographer": "Pexels contributor (see source page)",
-      "licence": "Pexels License — free for commercial use, no attribution required",
-      "alt_ar": "أجهزة لوحية موزعة على طاولات صف دراسي",
-      "alt_en": "Tablets laid out on classroom desks"
-    }
-  ],
-  "derived": [
-    {
-      "files": ["hero-deck-440.webp", "hero-deck-880.webp", "hero-deck-440.jpg", "hero-deck-880.jpg"],
-      "what": "Hero poster: three Midan game cards, rendered from the design system and exported as a static image so the hero paints immediately with no 3D transform on phones.",
-      "licence": "Own work"
-    }
-  ]
+ "generated": "2026-12-18",
+ "note": "All photographs are Pexels photos, downloaded as files (not hotlinked), cropped to fixed ratios and re-encoded to webp with a jpg fallback at 3 widths. All four go through the same grade (slight desaturation, cool shadows, warm highlights) so they read as one set. The Pexels licence allows free commercial use and modification without attribution; credits are listed here anyway.",
+ "images": [
+  {
+   "files": [
+    "learn-480.webp",
+    "learn-760.webp",
+    "learn-1200.webp",
+    "learn-480.jpg",
+    "learn-760.jpg",
+    "learn-1200.jpg"
+   ],
+   "used_on": [
+    "index.html (photo strip, first frame)"
+   ],
+   "source_page": "https://www.pexels.com/photo/boys-looking-at-the-screen-of-a-tablet-7970646/",
+   "photo_id": 7970646,
+   "photographer": "Pexels contributor (see source page)",
+   "licence": "Pexels License — free for commercial use, no attribution required",
+   "alt_ar": "طفلان يتشاركان جهازًا لوحيًا فوق دفاتر المدرسة",
+   "alt_en": "Two boys sharing a tablet over their school notebooks",
+   "subject_check": "Children actually using a tablet for schoolwork, notebooks and pencils on the table: the product's real subject."
+  },
+  {
+   "files": [
+    "parents-480.webp",
+    "parents-760.webp",
+    "parents-1100.webp",
+    "parents-480.jpg",
+    "parents-760.jpg",
+    "parents-1100.jpg"
+   ],
+   "used_on": [
+    "index.html (photo strip, parents section)",
+    "journeys.html (band)"
+   ],
+   "source_page": "https://www.pexels.com/photo/crop-ethnic-mother-browsing-tablet-with-glad-child-4473451/",
+   "photo_id": 4473451,
+   "photographer": "Pexels contributor (see source page)",
+   "licence": "Pexels License — free for commercial use, no attribution required",
+   "alt_ar": "أم وطفلها يجلسان معًا أمام جهاز لوحي ويبتسمان",
+   "alt_en": "A mother and her young son smiling at a tablet together"
+  },
+  {
+   "files": [
+    "study-420.webp",
+    "study-760.webp",
+    "study-1200.webp",
+    "study-420.jpg",
+    "study-760.jpg",
+    "study-1200.jpg"
+   ],
+   "used_on": [
+    "index.html (photo strip)",
+    "schools.html (band)"
+   ],
+   "source_page": "https://www.pexels.com/photo/a-kid-looking-at-a-tablet-while-studying-5303512/",
+   "photo_id": 5303512,
+   "photographer": "Pexels contributor (see source page)",
+   "licence": "Pexels License — free for commercial use, no attribution required",
+   "alt_ar": "طفل يدرس على طاولة عليها كتب وأقلام وجهاز لوحي",
+   "alt_en": "A child studying at a desk with books, pencils and a tablet"
+  },
+  {
+   "files": [
+    "classroom-420.webp",
+    "classroom-760.webp",
+    "classroom-1200.webp",
+    "classroom-420.jpg",
+    "classroom-760.jpg",
+    "classroom-1200.jpg"
+   ],
+   "used_on": [
+    "index.html (photo strip)"
+   ],
+   "source_page": "https://www.pexels.com/photo/digital-tablets-lying-on-classroom-desks-14711537/",
+   "photo_id": 14711537,
+   "photographer": "Pexels contributor (see source page)",
+   "licence": "Pexels License — free for commercial use, no attribution required",
+   "alt_ar": "أجهزة لوحية موزعة على طاولات صف دراسي",
+   "alt_en": "Tablets laid out on classroom desks"
+  }
+ ],
+ "derived": [
+  {
+   "files": [
+    "hero-deck-440.webp",
+    "hero-deck-880.webp",
+    "hero-deck-440.jpg",
+    "hero-deck-880.jpg"
+   ],
+   "what": "Hero poster: three Midan game cards, rendered from the design system and exported as a static image so the hero paints immediately with no 3D transform on phones.",
+   "licence": "Own work"
+  }
+ ]
 }
