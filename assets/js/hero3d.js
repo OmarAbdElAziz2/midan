@@ -73,8 +73,9 @@ async function build() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  camera.position.set(0, 0, 6.0);
+  camera.position.set(0, 0, 6.3);
 
+  const SPREAD = 1;
   const ring = new THREE.Group();
   ring.scale.setScalar(1.0);
   ring.position.y = 0.1;
@@ -83,11 +84,11 @@ async function build() {
   await document.fonts.ready.catch(() => {});
   const geo = new THREE.PlaneGeometry(2.02, 2.66);
   const LAYOUT = [
-    { x: -2.2, y: -0.16, z: -1.05, ry: 0.48, s: 0.84 },
-    { x: -1.12, y: 0.03, z: -0.42, ry: 0.25, s: 0.92 },
+    { x: -2.75 * SPREAD, y: -0.14, z: -1.3, ry: 0.72, s: 0.78 },
+    { x: -1.55 * SPREAD, y: 0.03, z: -0.5, ry: 0.42, s: 0.86 },
     { x: 0, y: 0, z: 0.2, ry: 0, s: 1 },
-    { x: 1.12, y: 0.03, z: -0.42, ry: -0.25, s: 0.92 },
-    { x: 2.2, y: -0.16, z: -1.05, ry: -0.48, s: 0.84 }
+    { x: 1.55 * SPREAD, y: 0.03, z: -0.5, ry: -0.42, s: 0.86 },
+    { x: 2.75 * SPREAD, y: -0.14, z: -1.3, ry: -0.72, s: 0.78 }
   ];
   SUBJECTS.forEach((s, i) => {
     const tex = cardTexture(THREE, s, 512, 672);
@@ -167,6 +168,10 @@ async function build() {
     }
   }
 
+  // exposed for the offline frame renderer (build tooling, not used at runtime)
+  window.__midan = { THREE, ring, camera, renderer, scene,
+    stop() { state.dead = true; if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; } } };
+
   host.classList.add('is-live');
   if (poster) poster.classList.add('has-3d');
   state.raf = requestAnimationFrame(frame);
@@ -184,14 +189,60 @@ async function build() {
   });
 }
 
-if (host && capable()) {
-  let started = false;
-  const io = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting && !started) {
-      started = true;
-      io.disconnect();
-      build().catch(() => { /* poster stays */ });
-    }
-  }, { rootMargin: '120px', threshold: 0.01 });
-  io.observe(host);
+/* --- resting state: the pre-rendered loop, real-time only when the visitor touches --- */
+const video = document.querySelector('[data-hero-video]');
+const posterFig = document.querySelector('.hero__poster');
+const reduceQ = matchMedia('(prefers-reduced-motion: reduce)');
+const saveData = !!(navigator.connection && navigator.connection.saveData);
+
+if (video && posterFig) {
+  let inView = false, warmed = false, booting = false, built = false;
+
+  function warm() {
+    if (warmed) return; warmed = true;
+    const pre = document.createElement('link');
+    pre.rel = 'prefetch'; pre.as = 'script'; pre.href = 'assets/vendor/three.min.js';
+    document.head.appendChild(pre);
+  }
+  function play() {
+    if (reduceQ.matches || saveData || built) return;
+    const r = video.play();
+    if (r && r.catch) r.catch(() => {});
+  }
+  function halt() { try { video.pause(); } catch (e) {} }
+
+  video.addEventListener('playing', () => posterFig.classList.add('is-playing'));
+  video.addEventListener('loop', warm);
+  if (!reduceQ.matches && !saveData) play();
+
+  new IntersectionObserver((es) => {
+    inView = es[0].isIntersecting;
+    if (inView) play(); else halt();
+  }, { threshold: 0.05 }).observe(video);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) halt();
+    else if (inView) play();
+  });
+  reduceQ.addEventListener('change', () => {
+    if (reduceQ.matches) { halt(); try { video.currentTime = 0; } catch (e) {} }
+    else play();
+  });
+
+  function boot() {
+    if (booting || built || !capable()) return;
+    booting = true;
+    build().then(() => { built = true; halt(); })
+           .catch(() => { booting = false; play(); });
+  }
+
+  if (FORCE) boot();
+  host.addEventListener('pointerdown', boot, { passive: true });
+  if (matchMedia('(pointer: fine)').matches) {
+    host.addEventListener('pointerenter', warm, { once: true });
+    host.addEventListener('pointermove', function onMove() {
+      host.removeEventListener('pointermove', onMove);
+      setTimeout(boot, 500);
+    }, { passive: true });
+  }
 }
